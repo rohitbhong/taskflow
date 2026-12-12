@@ -8,6 +8,7 @@ public class TaskflowApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(TaskflowApplication.class, args);
+		System.out.println("hello from taskflow project");
 	}
 
 }
