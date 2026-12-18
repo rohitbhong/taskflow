@@ -30,6 +30,7 @@ public class AuthService {
     private final JwtService jwtService;
 
    
+    // registration of the user
 
     public UserResponse register(RegisterRequest request) {
 
@@ -52,6 +53,8 @@ public class AuthService {
         return userMapper.toResponse(savedUser);
     }
 
+
+    // login of the user 
     public AuthResponse login(LoginRequest request){
 
         authenticationManager.authenticate(

@@ -14,7 +14,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-
+import jakarta.servlet.DispatcherType;
 import com.example.taskflow.security.CustomUserDetailsService;
 import com.example.taskflow.security.JwtAuthenticationFilter;
 
@@ -35,12 +35,14 @@ public class SecurityConfig {
         http
             .csrf(csrf -> csrf.disable())
 
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/v1/auth/register",
-                                 "/api/v1/auth/login").permitAll()
-                .anyRequest().authenticated()
-            )
-
+           .authorizeHttpRequests(auth -> auth
+    .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+    .requestMatchers(
+        "/api/v1/auth/register",
+        "/api/v1/auth/login"
+    ).permitAll()
+    .anyRequest().authenticated()
+)
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )

@@ -20,6 +20,7 @@ public class AuthController {
 
     private final AuthService authService;
 
+    // registration of the user 
     @PostMapping("/register")
     public ResponseEntity<UserResponse> register(
             @Valid @RequestBody RegisterRequest request) {
@@ -31,6 +32,8 @@ public class AuthController {
                 .body(response);
     }
 
+
+    // login of the user
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(
             @Valid @RequestBody LoginRequest request) {

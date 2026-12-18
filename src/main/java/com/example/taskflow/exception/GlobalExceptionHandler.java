@@ -6,6 +6,7 @@ import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestController;
@@ -48,5 +49,30 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
+
+    @ExceptionHandler(InvalidTaskException.class)
+    public ResponseEntity<ErrorResponse> handleInvalidTask(InvalidTaskException ex){
+
+        ErrorResponse error=new ErrorResponse(
+            400,
+            ex.getMessage(),
+            LocalDateTime.now());
+
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+public ResponseEntity<ErrorResponse> handleAccessDenied(
+        AccessDeniedException ex) {
+
+    ErrorResponse error = new ErrorResponse(
+        403,
+        ex.getMessage(),
+        LocalDateTime.now()
+    );
+
+    return ResponseEntity.status(HttpStatus.FORBIDDEN)
+            .body(error);
+}
 
 }

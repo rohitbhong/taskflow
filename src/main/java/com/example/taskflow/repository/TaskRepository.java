@@ -20,4 +20,7 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
     long countByProjectIdAndStatus(Long projectId, TaskStatus status);
 
     boolean existsByProjectId(Long projectId);
+
+    //Object findByEmail(String email);
+    
 }
